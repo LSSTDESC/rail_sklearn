@@ -108,7 +108,7 @@ class SklNeurNetInformer(CatInformer):
         else:  # pragma: no cover
             training_data = self.get_data("input")
         speczs = training_data[self.config.redshift_col]
-        print("stacking some data...")
+        self.log.info("stacking some data...")
         color_data = make_color_data(
             training_data,
             self.config.bands,

@@ -57,7 +57,7 @@ class RandomForestInformer(CatInformer):
             training_data_table = self.get_data("input")
 
         # Pull out the appropriate columns and combinations of the data
-        print(
+        self.log.info(
             f"Using these bands to train the tomography selector: {self.config.band_map}"
         )
 
@@ -80,18 +80,18 @@ class RandomForestInformer(CatInformer):
                     )
         training_data = np.array(training_data).T
 
-        print("Training data for bin classifier has shape ", training_data.shape)
+        self.log.info("Training data for bin classifier has shape ", training_data.shape)
 
         # Now put the training data into redshift bins
         # We use -99 to indicate that we are outside the desired ranges
         z = training_data_table[self.config.redshift_col]
         training_bin = np.repeat(self.config.no_assign, len(z))
-        print("Using these bin edges:", self.config.bin_edges)
+        self.log.info("Using these bin edges:", self.config.bin_edges)
         for i, zmin in enumerate(self.config.bin_edges[:-1]):
             zmax = self.config.bin_edges[i + 1]
             training_bin[(z > zmin) & (z < zmax)] = i
             ntrain_bin = ((z > zmin) & (z < zmax)).sum()
-            print(f"Training set: {ntrain_bin} objects in tomographic bin {i}")
+            self.log.info(f"Training set: {ntrain_bin} objects in tomographic bin {i}")
 
         # Can be replaced with any classifier
         skl_classifier = skl_RandomForestClassifier(
