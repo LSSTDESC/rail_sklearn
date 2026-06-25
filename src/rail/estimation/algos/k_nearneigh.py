@@ -128,7 +128,7 @@ class KNearNeighInformer(CatInformer):
         xtrain_sz = trainszs[perm[:ntrain]].copy()
         train_sz = np.array(copy.deepcopy(xtrain_sz))
         val_sz = np.array(trainszs[perm[ntrain:]])
-        print(
+        self.log.info(
             f"split into {len(train_sz)} training and {len(val_sz)} validation samples"
         )
         tmpmodel = KDTree(train_data, leaf_size=self.config.leaf_size)
@@ -141,7 +141,7 @@ class KNearNeighInformer(CatInformer):
             self.config.sigma_grid_max,
             self.config.ngrid_sigma,
         )
-        print("finding best fit sigma and NNeigh...")
+        self.log.info("finding best fit sigma and NNeigh...")
         for sig in siggrid:
             for nn in range(self.config.nneigh_min, self.config.nneigh_max + 1):
                 dists, idxs = tmpmodel.query(val_data, k=nn)
@@ -156,7 +156,7 @@ class KNearNeighInformer(CatInformer):
                     bestloss = cdeloss
         numneigh = bestnn
         sigma = bestsig
-        print(f"\n\n\nbest fit values are sigma={sigma} and numneigh={numneigh}\n\n\n")
+        self.log.info(f"\n\n\nbest fit values are sigma={sigma} and numneigh={numneigh}\n\n\n")
         # remake tree with full dataset!
         kdtree = KDTree(colordata, leaf_size=self.config.leaf_size)
         self.model = dict(
@@ -215,7 +215,7 @@ class KNearNeighEstimator(CatEstimator):
         """
         calculate and return PDFs for each galaxy using the trained flow
         """
-        print(f"Process {self.rank} estimating PZ PDF for rows {start:,} - {end:,}")
+        self.log.info(f"Process {self.rank} estimating PZ PDF for rows {start:,} - {end:,}")
         knn_df = pd.DataFrame(data, columns=self.config.bands)
         self.zgrid = np.linspace(self.config.zmin, self.config.zmax, self.config.nzbins)
 

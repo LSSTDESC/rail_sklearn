@@ -166,7 +166,7 @@ class NZDirSummarizer(CatEstimator):
         self._single_handle = None
         self._sample_handle = None
         for s, e, test_data in iterator:
-            print(f"Process {self.rank} running estimator on chunk {s} - {e}")
+            self.log.info(f"Process {self.rank} running estimator on chunk {s} - {e}")
             if first:
                 total_chunks = int(np.ceil(self._input_length / self.config.chunk_size))
             chunk_number = s // self.config.chunk_size
