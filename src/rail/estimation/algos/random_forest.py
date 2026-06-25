@@ -80,13 +80,15 @@ class RandomForestInformer(CatInformer):
                     )
         training_data = np.array(training_data).T
 
-        self.log.info("Training data for bin classifier has shape ", training_data.shape)
+        self.log.info(f"Training data for bin classifier has shape {training_data.shape}")
 
         # Now put the training data into redshift bins
         # We use -99 to indicate that we are outside the desired ranges
         z = training_data_table[self.config.redshift_col]
         training_bin = np.repeat(self.config.no_assign, len(z))
-        self.log.info("Using these bin edges:", self.config.bin_edges)
+
+        self.log.info(f"Using these bin edges: {self.config.bin_edges}")
+
         for i, zmin in enumerate(self.config.bin_edges[:-1]):
             zmax = self.config.bin_edges[i + 1]
             training_bin[(z > zmin) & (z < zmax)] = i
