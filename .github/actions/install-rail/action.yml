@@ -25,7 +25,7 @@ runs:
         python install_rail.py \
           --install-conda mamba \
           --env-name rail_ci \
-          --rail-packages None \
+          --rail-packages none \
           --python-version ${{ inputs.python-version }} \
           --install-devtools no
 
